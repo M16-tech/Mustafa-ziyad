@@ -1,0 +1,421 @@
+<title>Japan Study Trip 2026–27</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single reading column; a route strip up top, then one band per city, each a vertical day timeline. */
+:root{
+  --bg:#f6f6f9; --surface:#ffffff; --fg:#1b1d2a; --muted:#5d6075; --line:#dcdde6;
+  --ai:#24346b;        /* indigo, primary accent */
+  --ai-soft:#e6e9f4;
+  --kaki:#c2571a;      /* persimmon, used only for warnings */
+  --kaki-soft:#fbeee5;
+  --matcha:#3f6b3a; --matcha-soft:#e9f1e6;
+  --display:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --body:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12131b; --surface:#1b1d28; --fg:#e8e9f1; --muted:#a2a5b8; --line:#2e3142;
+  --ai:#9fb2ee; --ai-soft:#232a45; --kaki:#f0a070; --kaki-soft:#3a2518;
+  --matcha:#a3cf98; --matcha-soft:#1f2d1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12131b; --surface:#1b1d28; --fg:#e8e9f1; --muted:#a2a5b8; --line:#2e3142;
+  --ai:#9fb2ee; --ai-soft:#232a45; --kaki:#f0a070; --kaki-soft:#3a2518;
+  --matcha:#a3cf98; --matcha-soft:#1f2d1d; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:900;letter-spacing:-.01em}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{color:var(--muted);max-width:62ch}
+a{color:var(--ai)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+header{display:flex;flex-direction:column;gap:14px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:6px;font-size:.85rem}
+.route span.stop{padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.route span.stop.main{background:var(--ai);color:var(--bg);border-color:var(--ai);font-weight:600}
+.route span.arr{color:var(--muted)}
+
+/* stays table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td .jp{font-family:var(--display);font-weight:500}
+
+/* callouts */
+.callout{border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.callout.warn{background:var(--kaki-soft)}
+.callout.warn h2,.callout.warn h3{color:var(--kaki)}
+.callout ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+
+/* city sections */
+section.city{display:flex;flex-direction:column;gap:18px}
+.city-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;
+  border-bottom:2px solid var(--ai);padding-bottom:10px}
+.city-head .kanji{font-family:var(--display);color:var(--ai);font-weight:900;margin-right:8px}
+.city-head .meta{color:var(--muted);font-size:.88rem}
+.city-intro{color:var(--muted);font-size:.93rem;max-width:66ch}
+
+.days{display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.day:last-child{border-bottom:0}
+.date{display:flex;flex-direction:column;line-height:1.2}
+.date b{font-family:var(--mono);font-size:1.05rem;color:var(--ai)}
+.date small{color:var(--muted);font-size:.78rem;margin-top:2px}
+.body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.body ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.tag.edu{background:var(--ai-soft);color:var(--ai)}
+.tag.travel{background:var(--line);color:var(--fg)}
+.tag.hol{background:var(--kaki-soft);color:var(--kaki)}
+.tag.prog{background:var(--matcha-soft);color:var(--matcha)}
+.note{font-size:.86rem;color:var(--muted)}
+.note.alert{color:var(--kaki)}
+
+/* practical grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .day{grid-template-columns:1fr;gap:6px}
+  .date{flex-direction:row;gap:10px;align-items:baseline}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">AUIB immersion program · Hiroshima University</p>
+  <h1>Japan Study Trip<br>23 Dec 2026 – 16 Jan 2027</h1>
+  <p class="lead">Tokyo, Kyoto, Osaka and Hiroshima: Dale Carnegie Tokyo, New Year in Kyoto, Osaka, then the main purpose of the trip, ten days at Hiroshima University.</p>
+  <div class="route" aria-label="Route">
+    <span class="stop">Baghdad</span><span class="arr">→</span>
+    <span class="stop">Doha</span><span class="arr">→</span>
+    <span class="stop">Tokyo</span><span class="arr">→</span>
+    <span class="stop">Kyoto</span><span class="arr">→</span>
+    <span class="stop">Osaka</span><span class="arr">→</span>
+    <span class="stop main">Hiroshima</span><span class="arr">→</span>
+    <span class="stop">Tokyo</span><span class="arr">→</span>
+    <span class="stop">Kuala Lumpur</span><span class="arr">→</span>
+    <span class="stop">Doha</span><span class="arr">→</span>
+    <span class="stop">Baghdad</span>
+  </div>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+  <h2>Where you're staying</h2>
+  <div class="tbl">
+    <table class="num">
+      <thead><tr><th>Dates</th><th>City</th><th>Accommodation</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>24 – 28 Dec</td><td>Tokyo</td><td><span class="jp">桜の川</span> · 5 min from Hatsudai Stn (初台駅)</td><td>Dale Carnegie Tokyo, sightseeing</td></tr>
+        <tr><td>28 Dec – 1 Jan</td><td>Kyoto</td><td>Daiya Ryokan</td><td>Culture, temples, New Year</td></tr>
+        <tr><td>1 – 4 Jan</td><td>Osaka</td><td>Hotel Sunlife</td><td>Sightseeing, education visits</td></tr>
+        <tr><td>5 – 15 Jan</td><td>Hiroshima</td><td>Hiroshima International Plaza (Higashi-Hiroshima)</td><td>AUIB immersion program</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<aside class="callout warn">
+  <h2>Confirm before you book anything else</h2>
+  <ul>
+    <li><b>Night of 4 January.</b> Osaka is listed as 1–4 Jan and Hiroshima from 5 Jan. Check that Hotel Sunlife covers the night of the 4th, or move Hiroshima check-in to the 4th.</li>
+    <li><b>Return flight on 15 January.</b> The flight home leaves from Tokyo, about 800 km from Hiroshima. See the 15 Jan entry for options; check departure time and airport (Haneda or Narita).</li>
+    <li><b>Tokyo → Kuala Lumpur leg.</b> Qatar Airways doesn't fly this route itself; it's usually a partner (Malaysia Airlines) flight. Check the terminal and that bags are checked through to Baghdad.</li>
+    <li><b>Visa.</b> Iraqi passport holders need a Japanese visa. Make sure it covers the full stay (24 Dec – 15 Jan) and carry the Hiroshima University invitation letter.</li>
+    <li><b>Dale Carnegie Tokyo.</b> Confirm session dates. Most Japanese offices close for the year-end holiday from about 28 or 29 December.</li>
+  </ul>
+</aside>
+
+<!-- TOKYO -->
+<section class="city">
+  <div class="city-head">
+    <h2><span class="kanji">東京</span>Tokyo</h2>
+    <span class="meta num">24 – 28 Dec · 4 nights</span>
+  </div>
+  <p class="city-intro">Hatsudai is one stop from Shinjuku on the Keio New Line, so most of Tokyo is 20–40 minutes away. Weekdays (24, 25 Dec) are the best days for Dale Carnegie; the weekend is free for sightseeing.</p>
+  <ol class="days">
+    <li class="day"><div class="date"><b>23 Dec</b><small>Wed</small></div>
+      <div class="body"><h3><span class="tag travel">Flight</span>Baghdad → Doha → Tokyo</h3>
+      <ul><li>Qatar Airways, overnight via Doha.</li><li>Keep passport, visa, invitation letter and hotel address (in Japanese) in your hand luggage.</li></ul></div></li>
+
+    <li class="day"><div class="date"><b>24 Dec</b><small>Thu</small></div>
+      <div class="body"><h3><span class="tag travel">Arrive</span>Land in Tokyo, settle in</h3>
+      <ul>
+        <li>Buy a Suica card (or add it to your phone) and pick up an eSIM or pocket Wi-Fi at the airport.</li>
+        <li>From Haneda: Limousine Bus to Shinjuku, or Keikyu Line + JR Yamanote. From Narita: Narita Express to Shinjuku.</li>
+        <li>Shinjuku → Hatsudai by Keio New Line, 1 stop, then a 5-minute walk.</li>
+        <li>Evening: light walk around Shinjuku, Christmas illuminations at Shinjuku Southern Terrace.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>25 Dec</b><small>Fri</small></div>
+      <div class="body"><h3><span class="tag edu">Education</span>Dale Carnegie Tokyo · Meiji Jingu · Shibuya</h3>
+      <ul>
+        <li>Morning or full day: Dale Carnegie Tokyo session.</li>
+        <li>Afternoon: Meiji Jingu shrine and Yoyogi Park, then Harajuku (Takeshita Street).</li>
+        <li>Evening: Shibuya Crossing and Shibuya Sky observation deck (book online).</li>
+      </ul>
+      <p class="note">25 December is a normal working day in Japan.</p></div></li>
+
+    <li class="day"><div class="date"><b>26 Dec</b><small>Sat</small></div>
+      <div class="body"><h3>Traditional Tokyo: Asakusa, Ueno, Akihabara</h3>
+      <ul>
+        <li>Senso-ji temple and Nakamise shopping street in Asakusa.</li>
+        <li>Tokyo Skytree (optional) or a Sumida River walk.</li>
+        <li>Ueno Park; Tokyo National Museum if still open (it closes for the year-end around 26 Dec – 1 Jan, check the date).</li>
+        <li>Evening: Akihabara electronics and anime district.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>27 Dec</b><small>Sun</small></div>
+      <div class="body"><h3><span class="tag edu">Education</span>Universities and science</h3>
+      <ul>
+        <li>University of Tokyo, Hongo campus: Akamon gate, Yasuda Auditorium, campus walk (open to visitors).</li>
+        <li>Afternoon in Odaiba: Miraikan (National Museum of Emerging Science; closed Tuesdays and 28 Dec – 1 Jan) and teamLab Planets in Toyosu (book ahead).</li>
+        <li>Pack tonight. Consider sending large bags ahead with takkyubin luggage forwarding (ask reception; it slows down over New Year).</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>28 Dec</b><small>Mon</small></div>
+      <div class="body"><h3><span class="tag travel">Train</span>Tokyo → Kyoto by Shinkansen</h3>
+      <ul>
+        <li>Optional morning: final Dale Carnegie meeting or Tsukiji Outer Market.</li>
+        <li>Nozomi Shinkansen from Tokyo or Shinagawa to Kyoto, about 2 h 15 min.</li>
+        <li>Reserve seats in advance: 28 Dec is the start of the year-end travel rush.</li>
+        <li>Check in at Daiya Ryokan; evening walk in Gion.</li>
+      </ul></div></li>
+  </ol>
+</section>
+
+<!-- KYOTO -->
+<section class="city">
+  <div class="city-head">
+    <h2><span class="kanji">京都</span>Kyoto</h2>
+    <span class="meta num">28 Dec – 1 Jan · 4 nights</span>
+  </div>
+  <p class="city-intro">Kyoto over New Year is busy but special: temple bells on New Year's Eve and the first shrine visit of the year (hatsumode). Start each day early to beat the crowds. Many restaurants close 31 Dec – 3 Jan, so check opening times and keep snacks on hand.</p>
+  <ol class="days">
+    <li class="day"><div class="date"><b>29 Dec</b><small>Tue</small></div>
+      <div class="body"><h3>Southern and eastern Kyoto</h3>
+      <ul>
+        <li>Fushimi Inari Taisha at 7–8 am: thousands of red torii gates up the mountain.</li>
+        <li>Kiyomizu-dera, then walk down Sannenzaka and Ninenzaka.</li>
+        <li>Yasaka Shrine and Gion in the evening.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>30 Dec</b><small>Wed</small></div>
+      <div class="body"><h3>Arashiyama and Kinkaku-ji</h3>
+      <ul>
+        <li>Arashiyama bamboo grove (early), Tenryu-ji garden, Togetsukyo bridge.</li>
+        <li>Kinkaku-ji (Golden Pavilion), then Ryoan-ji rock garden.</li>
+        <li>Nishiki Market for year-end food shopping (busiest and most festive 28–30 Dec).</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>31 Dec</b><small>Thu</small></div>
+      <div class="body"><h3><span class="tag hol">New Year's Eve</span>Culture day and Joya no Kane</h3>
+      <ul>
+        <li>Morning cultural activity: tea ceremony or kimono experience (book ahead, many stop for the holiday).</li>
+        <li>Afternoon: Nijo Castle or Kyoto Imperial Palace grounds; Kyoto University campus walk.</li>
+        <li>Night: Joya no Kane, the 108 temple bell strikes at midnight. Chion-in is the most famous (may require advance tickets); smaller temples are calmer.</li>
+        <li>Okera Mairi at Yasaka Shrine on New Year's Eve night.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>1 Jan</b><small>Fri</small></div>
+      <div class="body"><h3><span class="tag hol">New Year</span><span class="tag travel">Train</span>Hatsumode, then Kyoto → Osaka</h3>
+      <ul>
+        <li>Morning: see hatsumode crowds at Heian Shrine or Yasaka Shrine.</li>
+        <li>Check out and take the JR Special Rapid (about 30 min) or Shinkansen to Shin-Osaka (about 15 min).</li>
+        <li>Check in at Hotel Sunlife; evening at Dotonbori.</li>
+      </ul>
+      <p class="note">Japan's biggest holiday. Most shops, offices and many museums are closed 1–3 Jan.</p></div></li>
+  </ol>
+</section>
+
+<!-- OSAKA -->
+<section class="city">
+  <div class="city-head">
+    <h2><span class="kanji">大阪</span>Osaka</h2>
+    <span class="meta num">1 – 4 Jan · 3–4 nights</span>
+  </div>
+  <p class="city-intro">The first days of the year are holidays, so plan education visits for Monday 4 January, when offices reopen. Universities usually resume classes around 6–8 January, so email ahead to arrange any campus visit.</p>
+  <ol class="days">
+    <li class="day"><div class="date"><b>2 Jan</b><small>Sat</small></div>
+      <div class="body"><h3>Osaka Castle and the city</h3>
+      <ul>
+        <li>Osaka Castle Park (castle tower usually reopens on 2 Jan; check).</li>
+        <li>Sumiyoshi Taisha for hatsumode, one of Japan's oldest shrines.</li>
+        <li>Shinsekai and Tsutenkaku tower, then Kuromon Market (some stalls closed early January).</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>3 Jan</b><small>Sun</small></div>
+      <div class="body"><h3>Day trip to Nara, or Universal Studios Japan</h3>
+      <ul>
+        <li><b>Nara</b> (about 45 min by Kintetsu or JR): Todai-ji Great Buddha, deer park, Kasuga Taisha.</li>
+        <li>Or <b>Universal Studios Japan</b>: buy dated tickets online in advance; very busy during New Year.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>4 Jan</b><small>Mon</small></div>
+      <div class="body"><h3><span class="tag edu">Education</span>Educational opportunities in Osaka</h3>
+      <ul>
+        <li>Pre-arranged visit to Osaka University (Suita or Toyonaka campus) or Kansai University; ask about international and exchange programs.</li>
+        <li>Osaka Science Museum, or Kaiyukan Aquarium in the afternoon.</li>
+        <li>Umeda Sky Building at sunset.</li>
+      </ul>
+      <p class="note alert">Confirm where you sleep tonight (see the box at the top).</p></div></li>
+
+    <li class="day"><div class="date"><b>5 Jan</b><small>Tue</small></div>
+      <div class="body"><h3><span class="tag travel">Train</span>Osaka → Higashi-Hiroshima</h3>
+      <ul>
+        <li>Shinkansen Shin-Osaka → Hiroshima (Nozomi, about 1 h 25 min), then JR Sanyo Line to Saijo Station (about 35 min).</li>
+        <li>Or a direct Kodama to Higashi-Hiroshima Station (slower, fewer trains), then bus or taxi.</li>
+        <li>Leave early if the program starts on the 5th. Check in at Hiroshima International Plaza.</li>
+      </ul></div></li>
+  </ol>
+</section>
+
+<!-- HIROSHIMA -->
+<section class="city">
+  <div class="city-head">
+    <h2><span class="kanji">広島</span>Hiroshima</h2>
+    <span class="meta num">5 – 15 Jan · immersion program</span>
+  </div>
+  <p class="city-intro">Hiroshima University's main campus and Hiroshima International Plaza are both in Higashi-Hiroshima (Saijo), about 35 minutes by train from Hiroshima city. Program days follow the university's schedule; the weekend and the 11 January holiday are free for Hiroshima city and Miyajima.</p>
+  <ol class="days">
+    <li class="day"><div class="date"><b>5–8 Jan</b><small>Tue – Fri</small></div>
+      <div class="body"><h3><span class="tag prog">Program</span>AUIB immersion program, week 1</h3>
+      <ul>
+        <li>Orientation, campus tour, classes and activities per the program schedule.</li>
+        <li>Get a student or visitor ID; learn the bus route between the Plaza, campus and Saijo Station.</li>
+        <li>Evening: Saijo Sake Street (sake brewery district) for architecture and history.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>9 Jan</b><small>Sat</small></div>
+      <div class="body"><h3><span class="tag edu">Education</span>Hiroshima Peace Memorial</h3>
+      <ul>
+        <li>Peace Memorial Park, Atomic Bomb Dome and Peace Memorial Museum (allow at least 2–3 hours).</li>
+        <li>Hiroshima Castle and Shukkeien garden.</li>
+        <li>Try okonomiyaki in the city center (Okonomimura).</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>10 Jan</b><small>Sun</small></div>
+      <div class="body"><h3>Miyajima island</h3>
+      <ul>
+        <li>JR to Miyajimaguchi, then a 10-minute ferry. Itsukushima Shrine and the floating torii (check tide times).</li>
+        <li>Mount Misen ropeway for views over the Seto Inland Sea.</li>
+        <li>A small visitor tax is charged on entry to the island.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>11 Jan</b><small>Mon</small></div>
+      <div class="body"><h3><span class="tag hol">Holiday</span>Coming of Age Day</h3>
+      <ul>
+        <li>National holiday; check if the program runs today. You may see 20-year-olds in kimono at ceremonies.</li>
+        <li>Optional: Kure (Yamato Museum, naval history), or a rest and study day.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>12–14 Jan</b><small>Tue – Thu</small></div>
+      <div class="body"><h3><span class="tag prog">Program</span>AUIB immersion program, week 2</h3>
+      <ul>
+        <li>Classes, research visits and presentations per the program schedule.</li>
+        <li>Collect certificates and contacts; thank-you gifts for hosts are appreciated.</li>
+        <li>14 Jan: pack, send large bags to the airport by takkyubin if needed.</li>
+      </ul></div></li>
+
+    <li class="day"><div class="date"><b>15 Jan</b><small>Fri</small></div>
+      <div class="body"><h3><span class="tag travel">Depart</span>Higashi-Hiroshima → Tokyo → home</h3>
+      <ul>
+        <li><b>Fastest:</b> Hiroshima Airport is about 30–40 min from Higashi-Hiroshima. Fly to Haneda (about 1 h 20 min), then connect.</li>
+        <li><b>By train:</b> Saijo → Hiroshima → Shinkansen to Tokyo, about 4 h 30 min door to station. Add 1–1.5 h to reach Narita.</li>
+        <li>Arrive at the international airport at least 3 hours before departure. If the flight leaves in the morning, travel to Tokyo on 14 Jan.</li>
+        <li>Flights: Tokyo → Kuala Lumpur → Doha → Baghdad, arriving about 16 Jan.</li>
+      </ul></div></li>
+  </ol>
+</section>
+
+<!-- PRACTICAL -->
+<section style="display:flex;flex-direction:column;gap:14px">
+  <h2>Practical guide</h2>
+
+  <div class="tbl">
+    <table class="num">
+      <thead><tr><th>Leg</th><th>Train</th><th>Time</th><th>Approx. fare (one way)</th></tr></thead>
+      <tbody>
+        <tr><td>Tokyo → Kyoto</td><td>Nozomi Shinkansen</td><td>2 h 15 min</td><td>¥14,000</td></tr>
+        <tr><td>Kyoto → Osaka</td><td>JR Special Rapid</td><td>30 min</td><td>¥600</td></tr>
+        <tr><td>Osaka → Saijo (Higashi-Hiroshima)</td><td>Nozomi + JR Sanyo Line</td><td>2 h 15 min</td><td>¥11,000</td></tr>
+        <tr><td>Saijo → Tokyo</td><td>JR + Nozomi Shinkansen</td><td>4 h 30 min</td><td>¥20,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Fares are estimates for reserved seats. Buying single tickets is cheaper than a nationwide JR Pass for this route. Book via the SmartEX app or at JR ticket offices.</p>
+
+  <div class="grid">
+    <div class="card"><h3>New Year closures</h3>
+      <ul>
+        <li>29 Dec – 3 Jan: most offices, universities, banks and many museums close.</li>
+        <li>Temples, shrines and big shopping areas stay open and are very crowded.</li>
+        <li>Convenience stores (7-Eleven, Lawson, FamilyMart) are open 24/7.</li>
+      </ul></div>
+    <div class="card"><h3>Weather and clothing</h3>
+      <ul>
+        <li>Tokyo, Kyoto, Osaka, Hiroshima: about 2–11°C. Kyoto feels coldest.</li>
+        <li>Warm coat, layers, gloves, comfortable walking shoes (lots of walking and shoe removal).</li>
+        <li>Smart clothes for Dale Carnegie and university sessions.</li>
+      </ul></div>
+    <div class="card"><h3>Money and connectivity</h3>
+      <ul>
+        <li>Carry cash: some temples, ryokan and small shops are cash-only. 7-Eleven ATMs accept foreign cards.</li>
+        <li>Suica or ICOCA card works on trains, buses and in convenience stores nationwide.</li>
+        <li>eSIM or pocket Wi-Fi for maps and translation (Google Maps handles train routes well).</li>
+      </ul></div>
+    <div class="card"><h3>Food and prayer</h3>
+      <ul>
+        <li>For halal food, use the HalalGourmet Japan app; Tokyo, Kyoto and Osaka have many options, Higashi-Hiroshima fewer.</li>
+        <li>Prayer rooms at Haneda, Narita, Kyoto Station area and some department stores; ask Hiroshima University's international office about campus options.</li>
+        <li>Ryokan meals: tell Daiya Ryokan your dietary needs when confirming.</li>
+      </ul></div>
+    <div class="card"><h3>Etiquette</h3>
+      <ul>
+        <li>Remove shoes at ryokan, temples and homes. No tipping.</li>
+        <li>Keep quiet on trains; no phone calls.</li>
+        <li>Bring business cards for Dale Carnegie and university meetings, and hand them over with both hands.</li>
+      </ul></div>
+    <div class="card"><h3>Emergency</h3>
+      <ul class="num">
+        <li>Police: 110 · Fire and ambulance: 119</li>
+        <li>Japan Visitor Hotline (24h, English): 050-3816-2787</li>
+        <li>Save the Embassy of Iraq in Tokyo contact details and get travel insurance before you go.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="callout warn" style="background:var(--surface);border:1px solid var(--line)">
+  <h3 style="color:var(--fg)">Before you leave: checklist</h3>
+  <ul>
+    <li>Visa covering 24 Dec – 15 Jan; passport valid well beyond the trip.</li>
+    <li>Printed invitation letter from Hiroshima University and AUIB program documents.</li>
+    <li>All hotel bookings printed, with addresses in Japanese.</li>
+    <li>Shinkansen seats reserved for 28 Dec (rush period) and 5 Jan.</li>
+    <li>Dale Carnegie session dates confirmed.</li>
+    <li>Night of 4 Jan and transfer to Tokyo on 15 Jan sorted.</li>
+    <li>Travel insurance, eSIM, some yen in cash.</li>
+  </ul>
+</section>
+
+<footer>Opening hours, holiday closures, fares and times are typical for this season. Check them a few days before each visit, especially over New Year.</footer>
+
+</div>
